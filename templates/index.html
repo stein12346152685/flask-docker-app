@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>nuuanbakes. A hidden bakery in Kuala Lumpur</title>
+  <meta name="description" content="Choux, ciabatta, cakes and seasonal gifts from a small hidden bakery in Kuala Lumpur. Open 9am to 4pm, closed Wednesday and Thursday.">
+  <meta name="theme-color" content="#14110e">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/courier-prime-400-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/instrument-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+  <a class="skip" href="#menu">Skip to the menu</a>
+
+  <header class="bar">
+    <a class="logo" href="/" aria-label="nuuanbakes home">nuuanbakes<span class="logo-dot">.</span><sup>33</sup></a>
+    <nav aria-label="Main">
+      <a href="#mid-autumn">Mid-Autumn</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="bar-cta" href="{{ site.whatsapp }}" rel="noopener">WhatsApp</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <video class="hero-video" playsinline muted loop preload="metadata"
+               poster="{{ url_for('static', filename='video/hero-poster.jpg') }}"
+               aria-label="Hands unboxing the 2026 Mid-Autumn limited edition gift box: a teal box with a full moon, mooncakes in matcha and hojicha chestnut.">
+          <source src="{{ url_for('static', filename='video/hero.mp4') }}" type="video/mp4">
+        </video>
+        <div class="hero-caption">
+          <span>Mid-Autumn 2026, limited edition</span>
+          <button class="play-toggle" type="button" aria-pressed="false" aria-label="Pause video">
+            <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9"/></svg>
+            <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title">
+          <span class="line">A hidden bakery</span>
+          <span class="line">in Kuala Lumpur.</span>
+        </h1>
+        <p class="hero-lede">Choux, ciabatta, cakes and seasonal gifts, baked in small batches for a room with only a few seats.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ site.preorder }}" rel="noopener">Pre-order the Mid-Autumn box</a>
+          <a class="btn btn-quiet" href="#visit">Plan a visit</a>
+        </div>
+        <dl class="hero-hours">
+          <div><dt>Open</dt><dd>{{ site.hours }}</dd></div>
+          <div><dt>Closed</dt><dd>Wed &amp; Thu</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="mid-autumn" class="moon" aria-labelledby="moon-title">
+      <div class="moon-copy">
+        <h2 id="moon-title">Mid-Autumn, boxed.</h2>
+        <p>Our 2026 limited edition: a teal and gold gift box with a full moon on the lid and mooncakes inside, hojicha chestnut among them. For the moon, the moments, and the people we gather with.</p>
+        <p class="moon-note">Made in small numbers. Pre-orders open through the link in our Instagram bio.</p>
+        <a class="btn btn-gold" href="{{ site.preorder }}" rel="noopener">Pre-order a box</a>
+      </div>
+      <div class="moon-stills">
+        <figure class="still still-a"><img src="{{ url_for('static', filename='img/moon-box.jpg') }}" alt="The teal Mid-Autumn gift bag with a full moon and gold mountains" loading="lazy" width="720" height="1280"></figure>
+        <figure class="still still-b"><img src="{{ url_for('static', filename='img/moon-hojicha.jpg') }}" alt="A hojicha chestnut mooncake pulled apart to show a soft, stretchy centre" loading="lazy" width="720" height="1280"></figure>
+        <figure class="still still-c"><img src="{{ url_for('static', filename='img/moon-card.jpg') }}" alt="The Mid-Autumn greeting card being lifted from the box" loading="lazy" width="720" height="1280"></figure>
+      </div>
+    </section>
+
+    <section id="menu" class="menu" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">On the counter</h2>
+        <p>What we bake changes with the season. This is what people come back for.</p>
+        <nav class="menu-jump" aria-label="Menu sections">
+          {% for group in menu %}<a href="#{{ group.id }}">{{ group.title }}</a>{% endfor %}
+        </nav>
+      </div>
+
+      {% for group in menu %}
+      <section id="{{ group.id }}" class="group" aria-labelledby="{{ group.id }}-title">
+        <header class="group-head">
+          <h3 id="{{ group.id }}-title">{{ group.title }}</h3>
+          <p>{{ group.note }}</p>
+        </header>
+        <ul class="items">
+          {% for item in group['items'] %}
+          <li class="item{% if not item.img %} item-text{% endif %}">
+            {% if item.img %}
+            <figure>
+              <img src="{{ url_for('static', filename='img/' ~ item.img) }}" alt="{{ item.name }}" loading="lazy">
+              {% if item.tag %}<span class="tag">{{ item.tag }}</span>{% endif %}
+            </figure>
+            {% endif %}
+            <div class="item-text-wrap">
+              <h4>{{ item.name }}</h4>
+              <p>{{ item.desc }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </section>
+
+    <section id="visit" class="visit" aria-labelledby="visit-title">
+      <figure class="visit-photo">
+        <img src="{{ url_for('static', filename='img/space.jpg') }}" alt="The quiet seating corner: a low bench, linen cushions and a tall plant against a pale wall" loading="lazy" width="350" height="396">
+      </figure>
+      <div class="visit-copy">
+        <h2 id="visit-title">Find the door.</h2>
+        <p>Gentle light, natural textures and only a handful of seats. We are tucked away in {{ site.city }}; message us and we will send you the way in.</p>
+        <table class="hours">
+          <caption>Opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Mon, Tue</th><td>9am – 4pm</td></tr>
+            <tr class="off"><th scope="row">Wed, Thu</th><td>Closed</td></tr>
+            <tr><th scope="row">Fri – Sun</th><td>9am – 4pm</td></tr>
+          </tbody>
+        </table>
+        <p class="visit-note">Seats are limited and the counter sells out. Come early, or message ahead to hold a whole cake.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ site.whatsapp }}" rel="noopener">Message us on WhatsApp</a>
+          <a class="btn btn-quiet" href="{{ site.instagram }}" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="logo">nuuanbakes<span class="logo-dot">.</span><sup>33</sup></span>
+    <span>Hidden bakery, limited seats. {{ site.city }}.</span>
+    <span class="foot-note">Concept design. Photography &copy; nuuanbakes.</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</body>
+</html>
