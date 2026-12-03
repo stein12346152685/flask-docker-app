@@ -237,6 +237,10 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 .visit-photo img { width: 100%; height: 100%; object-fit: cover; }
 .visit h2 { font: 700 clamp(2.2rem, 6vw, 4.2rem)/1 var(--type); letter-spacing: -.03em; margin-bottom: 1.25rem; }
 .visit-copy > p { max-width: 46ch; font-size: 1.1rem; color: var(--cream); }
+.addr { font-style: normal; display: grid; gap: .5rem; margin-top: 1.5rem; font-family: var(--type); font-size: .95rem; line-height: 1.5; }
+.addr a { text-decoration-color: var(--line); }
+.addr a:hover { text-decoration-color: var(--crust); }
+.addr span { color: var(--cream-2); }
 .hours { margin: 2rem 0 1.5rem; border-collapse: collapse; font-family: var(--type); font-variant-numeric: tabular-nums; min-width: min(100%, 22rem); }
 .hours caption { text-align: left; color: var(--cream-2); font-size: .85rem; padding-bottom: .6rem; }
 .hours th, .hours td { text-align: left; padding: .75rem 0; border-top: 1px solid var(--line); font-weight: 400; }

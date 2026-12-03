@@ -1,8 +1,7 @@
-"""Nuuan Bakes landing page (concept).
+"""Nuuan Bakes landing page.
 
 Everything the bakery may want to change lives in SITE and MENU below.
-Values marked TODO are not public on the Instagram profile and need the
-owner's input before this goes live.
+Run `python build.py` after editing to refresh the static site in public/.
 """
 from flask import Flask, render_template
 
@@ -14,10 +13,12 @@ SITE = {
     "hours": "9am – 4pm",
     "closed": "Closed Wednesday & Thursday",
     "instagram": "https://www.instagram.com/nuuanbakes/",
-    # TODO: owner's WhatsApp number in international format, e.g. 60123456789
-    "whatsapp": "https://wa.me/",
-    # TODO: the Linktree URL from the Instagram bio (pre-orders go through it)
-    "preorder": "https://www.instagram.com/nuuanbakes/",
+    "whatsapp": "https://wa.me/60162660983",
+    "phone": "+60 16-266 0983",
+    "email": "nuuanbakes@gmail.com",
+    "address": ["AS-35, back side, Jalan Hang Tuah 3", "Salak South Garden, 57100 Kuala Lumpur"],
+    "maps": "https://www.google.com/maps/search/?api=1&query=AS-35+Jalan+Hang+Tuah+3+Salak+South+Garden+57100+Kuala+Lumpur",
+    "preorder": "https://linktr.ee/nuuanbakes",
 }
 
 MENU = [

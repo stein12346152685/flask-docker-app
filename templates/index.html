@@ -112,7 +112,11 @@
       </figure>
       <div class="visit-copy">
         <h2 id="visit-title">Find the door.</h2>
-        <p>Gentle light, natural textures and only a handful of seats. We are tucked away in {{ site.city }}; message us and we will send you the way in.</p>
+        <p>Gentle light, natural textures and only a handful of seats. A quiet corner for baked things, round the back of the row.</p>
+        <address class="addr">
+          <a href="{{ site.maps }}" rel="noopener">{{ site.address[0] }}<br>{{ site.address[1] }}</a>
+          <span><a href="tel:{{ site.phone|replace(' ', '')|replace('-', '') }}">{{ site.phone }}</a> &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></span>
+        </address>
         <table class="hours">
           <caption>Opening hours</caption>
           <tbody>
@@ -124,7 +128,7 @@
         <p class="visit-note">Seats are limited and the counter sells out. Come early, or message ahead to hold a whole cake.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="{{ site.whatsapp }}" rel="noopener">Message us on WhatsApp</a>
-          <a class="btn btn-quiet" href="{{ site.instagram }}" rel="noopener">Instagram</a>
+          <a class="btn btn-quiet" href="{{ site.maps }}" rel="noopener">Open in Maps</a>
         </div>
       </div>
     </section>
@@ -132,7 +136,8 @@
 
   <footer class="foot">
     <span class="logo">nuuanbakes<span class="logo-dot">.</span><sup>33</sup></span>
-    <span>Hidden bakery, limited seats. {{ site.city }}.</span>
+    <span>Hidden bakery, limited seats. Salak South, {{ site.city }}.</span>
+    <a href="{{ site.instagram }}" rel="noopener">Instagram</a>
     <span class="foot-note">&copy; 2026 nuuanbakes.</span>
   </footer>
 
