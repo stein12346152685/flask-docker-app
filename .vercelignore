@@ -1,0 +1,9 @@
+/app.py
+/build.py
+/requirements.txt
+/Dockerfile
+/preview
+/.claude
+/static
+/templates
+*.zip
